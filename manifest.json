@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "QR Shot Go",
+  "version": "1.0.0",
+  "description": "截图识别二维码并提取网址",
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "QR Shot Go"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "contextMenus",
+    "tabs",
+    "windows"
+  ]
+}

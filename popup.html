@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR Shot Go</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft Yahei", sans-serif;
+        background: #f6f7fb;
+        color: #1f2633;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 8px 24px rgba(15, 26, 36, 0.08);
+      }
+
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 15px;
+        cursor: pointer;
+        background: #1e5eff;
+        color: #ffffff;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      button:active {
+        transform: scale(0.98);
+        box-shadow: none;
+      }
+
+      .status {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #4d596a;
+      }
+
+      .result {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #f1f4ff;
+        word-break: break-all;
+        display: none;
+      }
+
+      .result.visible {
+        display: block;
+      }
+
+      .actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .secondary {
+        background: #e1e6f5;
+        color: #2a3550;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>截图识别二维码</h1>
+    <div class="card">
+      <button id="captureBtn">开始截图识别</button>
+      <div id="status" class="status">点击按钮后选择窗口或区域。</div>
+      <div id="result" class="result">
+        <div id="resultText"></div>
+        <div class="actions">
+          <button id="openBtn">打开链接</button>
+          <button id="copyBtn" class="secondary">复制结果</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="captureCanvas" hidden></canvas>
+
+    <script src="jsQR.min.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
